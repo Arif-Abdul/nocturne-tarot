@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTURNE — Tarot</title>
+<meta name="description" content="A quiet tarot experience: one card, Past · Present · Future, Situation · Action · Outcome, Mind · Body · Spirit, and a card of the day — each with a full written interpretation.">
+<meta name="theme-color" content="#09090d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NOCTURNE — Tarot">
+<meta property="og:description" content="A quiet tarot experience. Draw a card, read it slowly.">
+<meta property="og:image" content="images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NOCTURNE — Tarot">
+<meta name="twitter:description" content="A quiet tarot experience. Draw a card, read it slowly.">
+<meta name="twitter:image" content="images/og.jpg">
+<style>
+/* Self-hosted typefaces — the site runs fully offline. */
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/cinzel-400-500.woff2') format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/cinzel-400-500.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/cormorant-400-500.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/cormorant-400-500.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/cormorant-italic-400.woff2') format('woff2')}
+:root{
+  --bg:#09090d;--panel:#12121a;--panel2:#191923;
+  --gold:#c9a96e;--gold-bright:#e8cfa0;--gold-dim:#8a7350;
+  --muted:#9a96a5;--cream:#eee5d5;--line:#34303b;--violet:#76628d;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --display:"Cinzel",Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+  --ease:cubic-bezier(.16,.84,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--cream);
+  font-family:var(--serif);font-size:17px;
+  background:radial-gradient(ellipse at 50% -20%,#282039 0,#111019 36%,#09090d 72%) fixed;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 28% 18%,#4a356126,transparent 46%),
+    radial-gradient(circle at 74% 62%,#2b3a5a1c,transparent 52%);
+  filter:blur(34px);
+  animation:auraDrift 26s ease-in-out infinite alternate;
+}
+@keyframes auraDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+header,main,footer{position:relative;z-index:1}
+a{color:var(--gold)}
+
+/* ---------- accessibility helpers ---------- */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip-link{
+  position:fixed;left:12px;top:-60px;z-index:200;
+  background:#1b1724;color:var(--gold);border:1px solid var(--gold-dim);
+  padding:10px 16px;border-radius:3px;font:10px var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:top .2s ease;
+}
+.skip-link:focus{top:12px}
+:focus-visible{outline:1px solid var(--gold-bright);outline-offset:3px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:40;
+  padding:20px 5vw 16px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #292530;
+  background:linear-gradient(180deg,#0b0a10f2,#0b0a10c4 70%,#0b0a1000);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.brand{
+  font-family:var(--display);letter-spacing:.3em;font-size:16px;color:var(--gold);
+  cursor:pointer;user-select:none;transition:color .25s,text-shadow .25s;
+  display:inline-block;padding:4px 0;
+}
+.brand:hover{color:var(--gold-bright);text-shadow:0 0 20px #c9a96e44}
+.tag{font:9px var(--sans);letter-spacing:.22em;color:var(--muted);margin-top:7px;text-transform:uppercase}
+nav{display:flex;gap:10px}
+
+button{
+  cursor:pointer;border:1px solid var(--line);background:#17151e;color:var(--cream);
+  padding:11px 16px;border-radius:3px;font:10px var(--sans);letter-spacing:.12em;
+  text-transform:uppercase;transition:border-color .25s,color .25s,background .25s,transform .2s,box-shadow .25s;
+}
+button:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 22px #c9a96e1f}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:1px solid var(--gold-bright);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;border-color:var(--line);color:var(--cream)}
+button.primary{
+  background:linear-gradient(160deg,#dcc08a,#c9a96e 55%,#a98a55);
+  color:#17131b;border-color:#dcc08a;font-weight:bold;
+  box-shadow:0 8px 26px #c9a96e21,inset 0 1px 0 #fff4;
+}
+button.primary:hover{background:linear-gradient(160deg,#eed7a8,#d9ba7e 55%,#b6955d);color:#17131b;box-shadow:0 10px 32px #c9a96e42,inset 0 1px 0 #fff5}
+
+/* ---------- hero ---------- */
+main{max-width:1120px;margin:auto;padding:52px 22px 80px}
+.eyebrow{text-align:center;color:var(--gold);font:9px var(--sans);letter-spacing:.34em;text-transform:uppercase}
+h1{
+  font-family:var(--display);font-weight:400;text-align:center;
+  font-size:clamp(34px,6vw,62px);margin:16px 0 10px;line-height:1.12;letter-spacing:.02em;
+}
+h1 i{font-family:var(--serif);font-size:1.06em;color:var(--gold-bright)}
+.intro{text-align:center;color:var(--muted);font-size:16px;line-height:1.7;max-width:580px;margin:0 auto 34px}
+.tabs{display:flex;justify-content:center;gap:8px;margin:0 auto 26px;flex-wrap:wrap}
+.tabs button.active{border-color:var(--gold);color:var(--gold);background:#211b28;box-shadow:0 0 26px #c9a96e1c}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 26px}
+
+/* ---------- spread ---------- */
+.spread{
+  position:relative;display:flex;justify-content:center;align-items:center;
+  gap:22px;flex-wrap:wrap;min-height:340px;padding:34px 0 38px;
+}
+.spread.mode-1{min-height:360px}
+.spread.instant .card-slot{animation:none;opacity:1}
+.spread.instant .card-rotor{transition:none}
+.card-slot{
+  position:relative;width:180px;aspect-ratio:.6;opacity:0;
+  animation:dealIn .66s var(--ease) forwards;
+  animation-delay:calc(var(--i,0)*.13s + .05s);
+}
+@keyframes dealIn{
+  from{opacity:0;transform:translateY(38px) rotate(-2.5deg) scale(.93)}
+  to{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+.slot-label{
+  position:absolute;left:0;right:0;top:-25px;text-align:center;
+  font:9px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-dim);
+  opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease,color .4s;
+}
+.slot-label.show{opacity:1;transform:none;color:var(--gold)}
+.card-caption{
+  position:absolute;left:-6px;right:-6px;top:calc(100% + 11px);text-align:center;
+  font:9px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#b9af9c;
+  opacity:0;transform:translateY(-3px);transition:opacity .5s ease .25s,transform .5s ease .25s;
+  pointer-events:none;
+}
+.card-slot.drawn .card-caption{opacity:1;transform:none}
+.card-slot:focus-visible .card-caption{color:var(--gold)}
+.card-slot:focus-visible{outline:none}
+.card-slot:focus-visible .card-face{outline:1px solid var(--gold-bright);outline-offset:3px}
+.tarot-card{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .35s ease,filter .35s ease;
+  will-change:transform;
+}
+.card-slot:hover .tarot-card{
+  filter:drop-shadow(0 24px 30px #000a) drop-shadow(0 0 22px #c9a96e2b);
+}
+.card-rotor{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transition:transform 1s cubic-bezier(.18,.78,.24,1);
+}
+.tarot-card.flipped .card-rotor{transform:rotateY(180deg)}
+.card-face{
+  position:absolute;inset:0;border-radius:9px;overflow:hidden;
+  border:1px solid #b29560;pointer-events:none;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 14px 34px #0009,inset 0 0 0 1px #0006;
+  background:#141020;
+}
+.card-face::after{
+  content:"";position:absolute;inset:5px;border:1px solid #c9a96e38;border-radius:5px;
+  pointer-events:none;z-index:4;
+}
+.card-face::before{
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:55%;z-index:5;
+  background:linear-gradient(105deg,transparent,#fff3 48%,transparent);
+  transform:translateX(-140%) skewX(-8deg);transition:transform .85s ease;pointer-events:none;
+}
+.card-slot:hover .card-face::before{transform:translateX(330%) skewX(-8deg)}
+.card-front{transform:rotateY(180deg)}
+.face-inner{position:absolute;inset:0;box-shadow:inset 0 0 46px #08060ecc;transition:transform .4s ease}
+.is-reversed .face-inner{transform:rotate(180deg)}
+.card-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.glyph-fallback{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:66px;color:var(--gold);text-shadow:0 0 28px #c9a96e55;
+}
+.card-back{
+  background:
+    radial-gradient(circle at 50% 42%,#322940 0,#171521 58%,#0e0c15 100%),
+    repeating-linear-gradient(45deg,#221c2c,#221c2c 6px,#191521 6px,#191521 12px);
+}
+.card-back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.back-glyph{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:0;
+  font-size:70px;color:#c9a96e99;text-shadow:0 0 30px #c9a96e55;
+}
+.card-slot:not(.drawn) .card-back{animation:backGlow 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.6s)}
+@keyframes backGlow{
+  0%,100%{box-shadow:0 14px 34px #0009,0 0 0 #c9a96e00}
+  50%{box-shadow:0 18px 40px #000a,0 0 28px #c9a96e2e}
+}
+
+/* shuffle stack */
+.deck-stack{position:relative;width:180px;aspect-ratio:.6;filter:drop-shadow(0 22px 34px #000b)}
+.stack-card{
+  position:absolute;inset:0;border-radius:9px;overflow:hidden;border:1px solid #a98e5e;
+  background:repeating-linear-gradient(45deg,#221c2c,#221c2c 6px,#191521 6px,#191521 12px);
+  animation:riffle 1s cubic-bezier(.45,.05,.35,1) both;
+  animation-delay:calc(var(--i)*.045s);
+}
+.stack-card img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes riffle{
+  0%{transform:translateX(0) rotate(0);opacity:1}
+  24%{transform:translateX(calc(var(--d)*38px)) translateY(-8px) rotate(calc(var(--d)*4deg))}
+  48%{transform:translateX(calc(var(--d)*-13px)) translateY(4px) rotate(calc(var(--d)*-1.6deg))}
+  72%{transform:translateX(calc(var(--d)*7px)) translateY(-2px) rotate(calc(var(--d)*1deg))}
+  100%{transform:translateX(0) rotate(0)}
+}
+.shuffle-label{
+  position:absolute;left:50%;top:calc(100% + 26px);transform:translateX(-50%);
+  font:9px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);white-space:nowrap;
+  animation:pulseSoft 1.2s ease-in-out infinite;
+}
+@keyframes pulseSoft{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ---------- readings ---------- */
+.readings{max-width:820px;margin:34px auto 0}
+.reading{
+  display:block;
+  background:linear-gradient(120deg,#15131d,#111018);
+  border:1px solid var(--line);padding:22px 24px;margin:14px 0;border-radius:5px;
+  opacity:0;animation:readingIn .6s var(--ease) forwards;
+  animation-delay:calc(var(--i,0)*.12s + .15s);
+}
+@keyframes readingIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.reading-head{display:flex;gap:18px;align-items:flex-start}
+.reading-titles{flex:1;min-width:0}
+.reading-thumb{
+  width:72px;aspect-ratio:.6;object-fit:cover;flex:none;border-radius:3px;
+  border:1px solid var(--gold-dim);box-shadow:0 8px 22px #0008;background:#1a1624;
+}
+.reading-thumb.reversed{transform:rotate(180deg)}
+.reading h3{font-family:var(--display);font-weight:400;color:var(--gold);margin:2px 0 6px;font-size:23px;letter-spacing:.02em;line-height:1.25}
+.reading .position{font:9px var(--sans);letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.reading .orientation{font:10px var(--sans);color:#b6a2c9;letter-spacing:.15em;text-transform:uppercase;margin-top:4px}
+.keywords{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.keywords span{
+  font:9px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#c6b591;
+  border:1px solid #463c2c;background:#1a1623;padding:4px 9px;border-radius:999px;
+}
+.reading-section{margin-top:18px;padding-top:15px;border-top:1px solid #2a2632}
+.reading-section h4{
+  font:9px var(--sans);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-dim);margin:0 0 7px;font-weight:normal;
+}
+.reading-section p{margin:0;color:#cfc7bb;font-size:16px;line-height:1.68}
+.reading-ask{
+  margin-top:18px;padding:15px 18px;border-left:2px solid var(--gold-dim);
+  background:#1a1622;border-radius:0 4px 4px 0;
+}
+.reading-ask span{
+  display:block;font:9px var(--sans);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-dim);margin-bottom:6px;
+}
+.reading-ask p{margin:0;font-style:italic;font-size:17px;line-height:1.55;color:#e4dac9}
+.synthesis{
+  max-width:820px;margin:26px auto 0;padding:26px 28px;
+  border:1px solid #3d3446;border-radius:6px;
+  background:linear-gradient(140deg,#181420,#0f0e15);
+  box-shadow:inset 0 1px 0 #ffffff08;
+  animation:readingIn .6s var(--ease) both;animation-delay:.32s;
+}
+.synthesis .eyebrow{font-size:9px}
+.synthesis p{font-size:16px;line-height:1.68;color:#cfc7bb;margin:12px 0 0}
+.synthesis .thread-line{
+  border-top:1px solid #2c2733;padding-top:15px;margin-top:18px;color:#e0d6c6;
+}
+.synthesis .thread-line b{color:var(--gold);font-weight:normal}
+.read-actions{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin:26px 0 4px;animation:readingIn .6s var(--ease) both;animation-delay:.35s;
+}
+.daily-banner{
+  max-width:820px;margin:0 auto 6px;padding:14px 18px;text-align:center;
+  border:1px solid #3b3446;border-radius:5px;background:linear-gradient(120deg,#181420,#111018);
+  font:10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#b3a894;
+}
+.daily-banner b{color:var(--gold);font-weight:normal}
+.daily-banner .streak{display:block;margin-top:7px;color:#8d8598;font-size:9px;letter-spacing:.2em}
+.note{text-align:center;color:var(--muted);font:10px var(--sans);line-height:1.7;letter-spacing:.06em;margin-top:14px}
+.section-title{text-align:center;color:var(--gold);font-family:var(--display);font-size:24px;font-weight:400;margin:48px 0 14px}
+.hidden{display:none!important}
+
+/* ---------- meanings ---------- */
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.chips button{font-size:9px;padding:8px 13px}
+.chips button.active{border-color:var(--gold);color:var(--gold);background:#211b28}
+.meanings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:6px}
+.meaning{
+  display:flex;gap:13px;align-items:flex-start;text-align:left;
+  padding:12px;background:linear-gradient(140deg,#15131d,#101017);
+  border:1px solid var(--line);border-radius:4px;color:var(--cream);
+  font-family:var(--serif);text-transform:none;letter-spacing:0;
+  transition:border-color .3s,transform .3s,box-shadow .3s,background .3s;
+  animation:dealIn .45s var(--ease) both;animation-delay:calc(var(--i,0)*.012s);
+}
+.meaning:hover{border-color:var(--gold-dim);transform:translateY(-3px);box-shadow:0 14px 30px #0007;background:#191622}
+.meaning-thumb{width:44px;aspect-ratio:.6;flex:none;border-radius:2px;overflow:hidden;border:1px solid #6d5c42;background:#1a1624}
+.meaning-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.meaning-info{flex:1;min-width:0}
+.meaning b{display:block;color:var(--gold);font-family:var(--display);font-weight:400;font-size:14px;line-height:1.35;letter-spacing:.02em}
+.meaning-info span{display:block;font:8px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8d8598;margin:4px 0 6px}
+.meaning p{color:#a9a3b2;font:11px/1.55 var(--sans);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- history ---------- */
+.history{max-width:780px;margin:20px auto}
+.history-tools{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;
+}
+.history-tools button{font-size:9px;padding:9px 14px}
+.history-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border-bottom:1px solid var(--line);border-radius:3px;
+  transition:background .25s,border-color .25s;
+  opacity:0;animation:readingIn .5s var(--ease) forwards;animation-delay:calc(var(--i,0)*.06s)
+}
+.history-item:hover{background:#16131f;border-bottom-color:var(--gold-dim)}
+.history-open{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex:1;min-width:0;
+  padding:14px 6px 14px 8px;background:none;border:0;border-radius:3px;
+  color:var(--cream);font-family:var(--serif);font-size:17px;text-transform:none;letter-spacing:0;
+  text-align:left;cursor:pointer;
+}
+.history-open:hover{color:var(--cream);box-shadow:none;border-color:transparent}
+.history-cards{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;min-width:0}
+.history-thumb{
+  width:28px;aspect-ratio:.6;border-radius:2px;object-fit:cover;border:1px solid #5f513c;
+  box-shadow:0 3px 10px #0007;background:#1a1624;
+}
+.history-thumb.reversed{transform:rotate(180deg)}
+.history-item span.names{font-size:15px;color:#d8d0c4;min-width:0;overflow-wrap:anywhere}
+.history-item small{color:var(--muted);font:9px var(--sans);letter-spacing:.1em;white-space:nowrap}
+.history-meta{display:flex;align-items:center;gap:10px;flex:none}
+.history-del{
+  width:28px;height:28px;padding:0;border-radius:50%;font-size:11px;line-height:1;
+  background:#15121c;border-color:#3a3444;color:#9a96a5;flex:none;
+}
+.history-del:hover{border-color:#a2564f;color:#d98a82;box-shadow:none}
+.empty-history{text-align:center;color:var(--muted);font-style:italic;padding:26px 0}
+
+/* ---------- footer ---------- */
+footer{text-align:center;padding:30px 20px 40px;border-top:1px solid #292530;color:#8e8895;font:9px var(--sans);letter-spacing:.14em;line-height:2}
+footer .credit{color:#857f8c;letter-spacing:.1em}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;
+  opacity:0;pointer-events:none;transition:opacity .32s ease;
+}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-backdrop{position:absolute;inset:0;background:#050409d9;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.modal-panel{
+  position:relative;display:flex;gap:28px;align-items:center;
+  width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:26px;border:1px solid #453d4d;border-radius:8px;
+  background:linear-gradient(145deg,#191521,#0d0c13);
+  box-shadow:0 50px 110px #000d,inset 0 1px 0 #ffffff0d;
+  transform:translateY(22px) scale(.95) rotateX(6deg);
+  transition:transform .5s var(--ease);
+}
+.modal.open .modal-panel{transform:none}
+.modal-art{width:200px;flex:none;aspect-ratio:.6;border-radius:6px;overflow:hidden;border:1px solid var(--gold-dim);box-shadow:0 20px 44px #000a;background:#1a1624}
+.modal-art img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-body{flex:1;min-width:0}
+.modal-body .eyebrow{text-align:left;font-size:8px;color:#8d8598}
+.modal-body h2{font-family:var(--display);font-weight:400;color:var(--gold);font-size:26px;margin:7px 0 4px;line-height:1.2}
+.modal-body .modal-group{font:9px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8d8598;margin-bottom:16px}
+.modal-body .keywords{margin:0 0 16px}
+.modal-block{border-top:1px solid #2c2833;padding-top:12px;margin-top:12px}
+.modal-block h3{font:9px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 5px;font-weight:normal}
+.modal-block p{margin:0;color:#cbc3b7;font-size:15px;line-height:1.6}
+.modal-close{
+  position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;padding:0;
+  border-radius:50%;font-size:14px;line-height:1;background:#0f0d15cc;
+}
+body.modal-open{overflow:hidden}
+
+/* ---------- focus mode ---------- */
+body.focus-mode .intro,
+body.focus-mode .eyebrow,
+body.focus-mode h1,
+body.focus-mode .tabs,
+body.focus-mode .controls,
+body.focus-mode .note,
+body.focus-mode .daily-banner,
+body.focus-mode footer{display:none!important}
+body.focus-mode main{padding-top:30px}
+body.focus-mode .spread{padding-top:30px;min-height:0}
+body.focus-mode header{background:#0b0a10}
+#focusToggle.active{border-color:var(--gold);color:var(--gold);background:#211b28}
+.focus-exit{position:fixed;right:16px;bottom:16px;z-index:60;display:none;background:#1b1724d9}
+body.focus-mode .focus-exit{display:block}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:16mm}
+  body{background:#fff!important;color:#111;font-size:12pt}
+  body::before,#stars,header,footer,.tabs,.controls,.spread,.note,
+  .read-actions,.modal,.skip-link,.history-tools,.synthesis .eyebrow{display:none!important}
+  main{padding:0;max-width:none}
+  .eyebrow,h1,.intro,.section-title{color:#111}
+  h1{font-size:24pt;margin:0 0 10pt}
+  .intro{color:#333;margin-bottom:14pt}
+  .readings,.synthesis{max-width:none;margin:0}
+  .reading,.synthesis{
+    background:#fff!important;border:1px solid #c9c4b8!important;box-shadow:none!important;
+    color:#111;opacity:1!important;animation:none!important;break-inside:avoid;page-break-inside:avoid;
+    margin:0 0 10pt!important;padding:12pt 14pt!important;
+  }
+  .reading h3,.reading .position,.reading .orientation,.reading-section h4,
+  .synthesis .thread-line b{color:#59482a!important}
+  .reading-section p,.reading-ask p,.synthesis p{color:#1c1c1c!important}
+  .reading-section{border-top-color:#ddd!important}
+  .keywords span{border-color:#c4bda9!important;background:#f6f3ea!important;color:#59482a!important}
+  .reading-ask{background:#f8f5ee!important;border-left-color:#8a7350!important}
+  .reading-thumb,.reading-head img{box-shadow:none!important}
+  .modal-open{overflow:visible!important}
+}
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .card-slot{opacity:1}
+  .reading,.history-item{opacity:1}
+  .card-rotor{transition:none}
+  #stars{display:none}
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:700px){
+  main{padding:40px 15px 60px}
+  .spread{gap:14px;padding-top:32px;padding-bottom:34px;min-height:300px}
+  .card-slot{width:150px}
+  .card-caption{font-size:7px;letter-spacing:.1em;top:calc(100% + 8px)}
+  .spread.mode-3{gap:9px}
+  .spread.mode-3 .card-slot{width:calc((100vw - 58px)/3);max-width:116px}
+  .spread.mode-3 .slot-label{font-size:7px;letter-spacing:.14em;top:-21px}
+  .reading{padding:16px;gap:13px}
+  .reading-head{gap:13px}
+  .reading-thumb{width:58px}
+  .reading h3{font-size:19px}
+  .reading-section{margin-top:15px;padding-top:13px}
+  .reading-section p{font-size:15px}
+  .reading-ask{padding:13px 15px}
+  .reading-ask p{font-size:16px}
+  .synthesis{padding:20px 18px;margin-top:20px}
+  .synthesis p{font-size:15px}
+  .meaning{grid-column:span 1}
+  .meanings-grid{grid-template-columns:1fr 1fr}
+  .meaning{flex-direction:column;gap:9px}
+  .meaning-thumb{width:100%;aspect-ratio:.6}
+  .meaning p{-webkit-line-clamp:2}
+  .modal-panel{flex-direction:column;gap:18px;padding:20px;text-align:center}
+  .modal-body .keywords{justify-content:center}
+  .modal-art{width:150px}
+  .modal-body .eyebrow{text-align:center}
+  .modal-panel .modal-close{top:8px;right:8px}
+  .history-item{flex-direction:column;align-items:stretch;gap:2px}
+  .history-open{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:6px}
+  .history-open small{white-space:normal}
+  .history-meta{width:100%;justify-content:flex-end;padding:0 6px 10px}
+  .daily-banner{font-size:9px;letter-spacing:.14em;padding:12px 14px}
+}
+@media(max-width:600px){
+  header{padding:16px 16px}
+  .brand{font-size:14px}
+  .tag{font-size:8px;letter-spacing:.16em}
+  nav button{padding:9px 11px;font-size:9px}
+  h1{font-size:clamp(30px,9vw,44px)}
+}
+@media(max-width:430px){
+  .meanings-grid{grid-template-columns:1fr}
+  .meaning{flex-direction:row}
+  .meaning-thumb{width:46px;aspect-ratio:.6}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the reading</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+<header>
+  <div>
+    <div class="brand" id="brand" role="button" tabindex="0">NOCTURNE</div>
+    <div class="tag">A quiet tarot experience</div>
+  </div>
+  <nav>
+    <button id="navRead">Reading</button>
+    <button id="navHistory">History</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="eyebrow">A quiet moment with the unknown</div>
+  <h1>What is written<br><i>in the cards?</i></h1>
+  <p class="intro">Take a breath. Hold a question in your mind. When you are ready, let the cards reveal a new perspective.</p>
+
+  <div class="tabs" role="group" aria-label="Choose a spread">
+    <button class="active" id="oneTab" aria-pressed="true">One card</button>
+    <button id="threeTab" aria-pressed="false">Past · Present · Future</button>
+    <button id="saoTab" aria-pressed="false">Situation · Action · Outcome</button>
+    <button id="mbsTab" aria-pressed="false">Mind · Body · Spirit</button>
+    <button id="dailyTab" aria-pressed="false">Card of the day</button>
+    <button id="meanTab" aria-pressed="false">Card meanings</button>
+  </div>
+
+  <section id="readingView" class="view">
+    <div class="controls">
+      <button id="shuffleBtn">↻ Shuffle deck</button>
+      <button class="primary" id="drawBtn">Draw a card</button>
+      <button id="focusToggle" aria-pressed="false">Focus mode</button>
+    </div>
+    <h2 class="sr-only">Your reading</h2>
+    <div class="daily-banner hidden" id="dailyBanner"></div>
+    <div class="spread mode-1" id="spread" role="group" aria-label="Drawn cards"></div>
+    <div id="results" class="readings" role="region" aria-label="Your reading"></div>
+    <p class="note" id="shuffleNote">The deck holds 78 cards. Each draw is randomized.</p>
+  </section>
+
+  <section id="meaningsView" class="hidden">
+    <h2 class="section-title">A guide to the archetypes</h2>
+    <p class="note">Explore all 78 cards of the deck. Select one to read upright and reversed.</p>
+    <div class="chips" id="filterChips">
+      <button class="active" data-filter="All">All</button>
+      <button data-filter="Major Arcana">Major Arcana</button>
+      <button data-filter="Wands">Wands</button>
+      <button data-filter="Cups">Cups</button>
+      <button data-filter="Swords">Swords</button>
+      <button data-filter="Pentacles">Pentacles</button>
+    </div>
+    <div id="meaningList" class="meanings-grid"></div>
+  </section>
+
+  <section id="historyView" class="hidden">
+    <h2 class="section-title">Your reading history</h2>
+    <p class="note" id="historyNote">Readings are saved in this browser on this device. Select one to open it again.</p>
+    <div class="history-tools">
+      <button id="exportHistory">Export readings</button>
+      <button id="importHistory">Import readings</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div id="historyList" class="history"></div>
+    <div style="text-align:center;margin-top:24px"><button id="clearHistory">Clear history</button></div>
+  </section>
+</main>
+
+<footer>
+  NOCTURNE TAROT · A TOOL FOR REFLECTION, NOT PREDICTION<br>
+  <span class="credit">Card artwork: Rider–Waite–Smith deck (1909), public domain</span><br>
+  <button id="installBtn" class="hidden" style="margin-top:14px">Install app</button>
+</footer>
+
+<button class="focus-exit" id="focusExit">Exit focus</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Close card details">✕</button>
+    <div class="modal-art"><img id="modalImg" src="" alt="" onerror="__imgFallback(event)"></div>
+    <div class="modal-body">
+      <div class="eyebrow">The cards speak</div>
+      <h2 id="modalName"></h2>
+      <div class="modal-group" id="modalGroup"></div>
+      <div class="keywords" id="modalKeywords"></div>
+      <div class="modal-block">
+        <h3>The card</h3>
+        <p id="modalScene"></p>
+      </div>
+      <div class="modal-block">
+        <h3>Upright</h3>
+        <p id="modalUp"></p>
+      </div>
+      <div class="modal-block">
+        <h3>Reversed</h3>
+        <p id="modalRev"></p>
+      </div>
+      <div class="modal-block">
+        <h3>A way forward</h3>
+        <p id="modalAdvice"></p>
+      </div>
+      <div class="modal-block">
+        <h3>Sit with this</h3>
+        <p id="modalAsk"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* The web app manifest is only meaningful over http(s); loading it from
+   file:// logs a harmless CORS error, so we attach it conditionally. */
+if(location.protocol.indexOf("http") === 0){
+  const manifestLink = document.createElement("link");
+  manifestLink.rel = "manifest";
+  manifestLink.href = "manifest.webmanifest";
+  document.head.appendChild(manifestLink);
+}
+
+/* ============================================================
+   DECK
+   ============================================================ */
+const major = [
+  {name:"The Fool",num:"0",symbol:"✧",slug:"fool",
+    keys:["beginning","trust","innocence"],
+    scene:"A traveller steps toward a cliff's edge, a white rose in one hand and a small bundle over the shoulder, a white dog at their heels.",
+    up:"A threshold, an open road, and the willingness to begin before you feel ready.",
+    rev:"A leap taken too quickly — or one you keep postponing. Look before you move.",
+    advice:"Begin before you feel completely ready, but look at the ground first.",
+    ask:"What would you attempt if you trusted the first step?"},
+  {name:"The Magician",num:"I",symbol:"☿",slug:"magician",
+    keys:["will","focus","craft"],
+    scene:"A figure raises a wand beneath an infinity sign; cup, sword, pentacle and wand lie on the table before them.",
+    up:"Will, focus and resourcefulness: the moment when intention becomes action.",
+    rev:"Scattered focus or untapped talent. Something is being used without purpose.",
+    advice:"Name what you want, then put your whole attention on one lever.",
+    ask:"Where are you scattering power that could be focused?"},
+  {name:"The High Priestess",num:"II",symbol:"☾",slug:"high-priestess",
+    keys:["intuition","mystery","stillness"],
+    scene:"She sits between a pale pillar and a dark one, a crescent moon at her feet, a veil of pomegranates behind her.",
+    up:"A quiet knowing beneath the noise. Trust what arrives before you can explain it.",
+    rev:"Inner guidance ignored, or a secret that needs air.",
+    advice:"Let the answer arrive sideways; do not force it into words yet.",
+    ask:"What do you already know but have not admitted?"},
+  {name:"The Empress",num:"III",symbol:"♛",slug:"empress",
+    keys:["nurture","abundance","creation"],
+    scene:"A crowned figure rests among ripe wheat, a river and a forest at her back.",
+    up:"Abundance, care and creation. What grows when you tend it patiently.",
+    rev:"Depletion or creative block. Care for yourself before you give more.",
+    advice:"Feed what you want to grow, including yourself.",
+    ask:"What has been asking for your care?"},
+  {name:"The Emperor",num:"IV",symbol:"♜",slug:"emperor",
+    keys:["structure","authority","boundary"],
+    scene:"A ruler sits on a stone throne carved with rams' heads, mountains rising behind him.",
+    up:"Structure, boundaries and steady leadership. A foundation worth building on.",
+    rev:"Rigidity or a loss of control. Order that has stopped serving life.",
+    advice:"Build the frame before you add the furniture.",
+    ask:"Where do you need a clearer boundary?"},
+  {name:"The Hierophant",num:"V",symbol:"☩",slug:"hierophant",
+    keys:["tradition","mentorship","belonging"],
+    scene:"A seated teacher raises two fingers between two pillars while two students kneel before crossed keys.",
+    up:"Tradition, mentorship and shared meaning. Wisdom passed from hand to hand.",
+    rev:"A belief outgrown. Question the rule you inherited.",
+    advice:"Learn the rule before you decide whether to break it.",
+    ask:"Which inherited belief still deserves your loyalty?"},
+  {name:"The Lovers",num:"VI",symbol:"♡",slug:"lovers",
+    keys:["connection","choice","values"],
+    scene:"Two figures stand beneath an angel, a tree of flame on one side and a tree of fruit on the other.",
+    up:"Connection and alignment — a choice made with the whole self.",
+    rev:"Mixed signals or a divided heart. Bring the choice into the light.",
+    advice:"Choose in line with your values, not your appetite.",
+    ask:"What are you actually choosing between?"},
+  {name:"The Chariot",num:"VII",symbol:"☸",slug:"chariot",
+    keys:["direction","discipline","momentum"],
+    scene:"A driver guides two sphinxes pulling in different directions, a walled city left behind.",
+    up:"Direction and momentum held by discipline. Progress through steady will.",
+    rev:"Force without direction. Slow down and check who is steering.",
+    advice:"Hold the reins gently; force alone will not keep them moving together.",
+    ask:"What needs steering rather than pushing?"},
+  {name:"Strength",num:"VIII",symbol:"♌",slug:"strength",
+    keys:["courage","patience","compassion"],
+    scene:"A calm figure closes the mouth of a lion, an infinity sign floating above.",
+    up:"Quiet courage and patient mastery. Gentleness that is stronger than force.",
+    rev:"Doubt or exhaustion. Rebuild your confidence from the inside.",
+    advice:"Meet the wild part with patience instead of punishment.",
+    ask:"What would soften if you stopped fighting it?"},
+  {name:"The Hermit",num:"IX",symbol:"✦",slug:"hermit",
+    keys:["solitude","search","inner light"],
+    scene:"An old wanderer stands on a peak, raising a lantern that holds a single star.",
+    up:"Solitude that clarifies. A lantern held for one step at a time.",
+    rev:"Isolation or avoidance. Solitude has become a hiding place.",
+    advice:"Take the quiet you need; not every question is answered in company.",
+    ask:"What do you hear when the noise stops?"},
+  {name:"Wheel of Fortune",num:"X",symbol:"☯",slug:"wheel-of-fortune",
+    keys:["cycles","change","fortune"],
+    scene:"A great wheel turns in the sky, watched by four figures in the corners and a sphinx at rest above.",
+    up:"A turning point. Cycles move whether or not you are ready.",
+    rev:"Resistance to change, or a season that asks for patience.",
+    advice:"Work with the season instead of against it.",
+    ask:"What is turning that you cannot hold still?"},
+  {name:"Justice",num:"XI",symbol:"⚖",slug:"justice",
+    keys:["truth","balance","accountability"],
+    scene:"A seated figure holds a sword upright and scales perfectly level, a purple veil behind.",
+    up:"Truth, accountability and cause meeting effect. Choose with clear eyes.",
+    rev:"Avoidance of a truth, or a decision made out of balance.",
+    advice:"Look at the facts you have been avoiding.",
+    ask:"What would a fair account of this situation include?"},
+  {name:"The Hanged One",num:"XII",symbol:"♆",slug:"hanged-man",
+    keys:["pause","surrender","perspective"],
+    scene:"A figure hangs upside down from a living tree, calm, one leg crossed, a halo around the head.",
+    up:"A deliberate pause. Seeing the situation from an entirely different angle.",
+    rev:"Waiting without meaning, or a sacrifice that no longer fits.",
+    advice:"Stop pushing and let the view change by itself.",
+    ask:"What becomes visible if you stop struggling?"},
+  {name:"Death",num:"XIII",symbol:"✝",slug:"death",
+    keys:["ending","release","transformation"],
+    scene:"A skeleton rides a pale horse through a field, a rising sun between two towers behind.",
+    up:"An ending that clears the ground. Transformation, not annihilation.",
+    rev:"A refusal to let go. The old form is already fading.",
+    advice:"Let the finished thing finish.",
+    ask:"What are you keeping alive past its season?"},
+  {name:"Temperance",num:"XIV",symbol:"⚗",slug:"temperance",
+    keys:["balance","patience","integration"],
+    scene:"An angel pours water between two cups, one foot in the stream and one on land.",
+    up:"Moderation and integration. A patient blend of opposites.",
+    rev:"Excess or imbalance. Something needs to be measured again.",
+    advice:"Blend slowly; the right proportion matters more than the right speed.",
+    ask:"What needs a smaller, steadier dose?"},
+  {name:"The Devil",num:"XV",symbol:"⛓",slug:"devil",
+    keys:["attachment","temptation","shadow"],
+    scene:"A horned figure sits above two chained figures; the chains hang loose enough to lift.",
+    up:"Attachment and temptation. Name the pattern that holds you.",
+    rev:"A chain loosening. You see the bargain more clearly now.",
+    advice:"Name the bargain out loud; the chain is usually a habit.",
+    ask:"What are you getting from staying stuck?"},
+  {name:"The Tower",num:"XVI",symbol:"ϟ",slug:"tower",
+    keys:["upheaval","revelation","release"],
+    scene:"Lightning strikes a tower, its crown thrown off, figures falling through the dark.",
+    up:"Sudden clarity and disruption. What falls was never steady.",
+    rev:"A slower collapse, or an upheaval that can still be softened.",
+    advice:"Do not rebuild the same tower on the same fault line.",
+    ask:"What was already cracked before this broke?"},
+  {name:"The Star",num:"XVII",symbol:"☆",slug:"star",
+    keys:["hope","renewal","healing"],
+    scene:"A naked figure kneels by a pool, pouring water onto land and into the pool beneath a great eight-pointed star.",
+    up:"Hope after difficulty. A quiet renewal and a wider sky.",
+    rev:"Discouragement or lost faith. The light is dim, not gone.",
+    advice:"Let the small repair count; hope is built in ordinary units.",
+    ask:"What would you try if you believed it could get better?"},
+  {name:"The Moon",num:"XVIII",symbol:"☽",slug:"moon",
+    keys:["uncertainty","dream","instinct"],
+    scene:"A moon with a face hangs over a winding path between two towers, a dog and a wolf calling beneath.",
+    up:"Dreams, uncertainty and the unseen. Move gently through the fog.",
+    rev:"Confusion beginning to clear, or a fear that needs naming.",
+    advice:"Move slowly and check what is real before you act.",
+    ask:"What are you afraid might be true?"},
+  {name:"The Sun",num:"XIX",symbol:"☉",slug:"sun",
+    keys:["clarity","joy","vitality"],
+    scene:"A child rides a white horse beneath a bright sun and a wall of sunflowers.",
+    up:"Clarity, warmth and vitality. A yes that comes without conditions.",
+    rev:"A muted joy, or a truth partly hidden. Let the light in.",
+    advice:"Say the good thing out loud; let yourself be seen.",
+    ask:"What would you do with a clear, uncomplicated yes?"},
+  {name:"Judgement",num:"XX",symbol:"△",slug:"judgement",
+    keys:["awakening","reckoning","renewal"],
+    scene:"An angel sounds a trumpet above open graves as figures rise with arms lifted.",
+    up:"Awakening and an honest reckoning. A call you are ready to answer.",
+    rev:"Self-doubt, or a call you keep declining. Forgive and begin again.",
+    advice:"Answer the call you have been pretending not to hear.",
+    ask:"What are you ready to be honest about?"},
+  {name:"The World",num:"XXI",symbol:"◎",slug:"world",
+    keys:["completion","integration","wholeness"],
+    scene:"A dancer floats inside a laurel wreath, the four elements watching from the corners.",
+    up:"Completion and integration. A cycle closes; a wider horizon opens.",
+    rev:"Almost there, or a finish still incomplete. Tend the loose thread.",
+    advice:"Mark the ending before you begin the next thing.",
+    ask:"What would it feel like to call this complete?"}
+];
+
+const suits = [
+  {name:"Wands",slug:"wands",symbol:"♨",keys:["will","creation","spark"],
+    domain:"inspiration, ambition and creative energy"},
+  {name:"Cups",slug:"cups",symbol:"♧",keys:["feeling","connection","intuition"],
+    domain:"emotion, relationships and intuition"},
+  {name:"Swords",slug:"swords",symbol:"⚔",keys:["thought","truth","decision"],
+    domain:"thought, communication and difficult truths"},
+  {name:"Pentacles",slug:"pentacles",symbol:"◇",keys:["work","body","resources"],
+    domain:"work, resources and the material world"}
+];
+
+const ranks = [
+  {name:"Ace",keys:["beginning","seed","potential"],
+    scene:"A first spark: something is offered before it has any history. Its power is potential, not proof.",
+    theme:"A new impulse is available — raw and full of possibility.",
+    shadow:"The impulse is blocked, delayed, or not yet rooted.",
+    advice:"Protect the first small version of it.",
+    ask:"What is trying to begin?"},
+  {name:"Two",keys:["balance","choice","duality"],
+    scene:"A pair of forces meet and must be balanced — a choice, a partnership, or a tension held in both hands.",
+    theme:"Two forces ask to be weighed and held together.",
+    shadow:"The balance has tipped, or a choice is being avoided.",
+    advice:"Name both sides before you choose one.",
+    ask:"What are you refusing to choose between?"},
+  {name:"Three",keys:["growth","collaboration","first fruit"],
+    scene:"The first visible result of an effort: something shared, tested, or brought into the world.",
+    theme:"Something begun is starting to show results.",
+    shadow:"Progress is scattered or waiting on other people.",
+    advice:"Share the work before it stalls.",
+    ask:"What is ready for its first audience?"},
+  {name:"Four",keys:["stability","rest","boundary"],
+    scene:"A settled arrangement — a pause, a boundary, or a structure that holds things still.",
+    theme:"A pause, a structure, a place to recover.",
+    shadow:"The pause has become stagnation or hoarding.",
+    advice:"Rest deliberately, then loosen your grip.",
+    ask:"What are you holding too tightly?"},
+  {name:"Five",keys:["friction","loss","change"],
+    scene:"Friction enters: something is lost, disrupted, or forced to change shape.",
+    theme:"Conflict or lack disrupts the comfortable arrangement.",
+    shadow:"The hardship is lifting, or being carried alone when it need not be.",
+    advice:"Let the disruption show you what matters.",
+    ask:"What is the conflict asking you to change?"},
+  {name:"Six",keys:["harmony","exchange","recovery"],
+    scene:"Balance returns through exchange — giving, receiving, or a step back toward harmony.",
+    theme:"Balance returns through generosity or honest exchange.",
+    shadow:"Giving is unequal, or a return has not come.",
+    advice:"Give what you can without keeping score.",
+    ask:"What would a fair exchange look like?"},
+  {name:"Seven",keys:["assessment","patience","strategy"],
+    scene:"A moment of assessment: hold back, look clearly, and decide what is worth keeping.",
+    theme:"Hold back, look clearly, and choose what is worthwhile.",
+    shadow:"Doubt, avoidance, or effort spent on the wrong thing.",
+    advice:"Test the plan before you commit the harvest.",
+    ask:"What are you really assessing?"},
+  {name:"Eight",keys:["momentum","practice","mastery"],
+    scene:"Repetition becomes momentum: steady effort, practice, or a pattern that is speeding up.",
+    theme:"Steady work builds skill and speed.",
+    shadow:"Burnout, repetition without meaning, or misdirected effort.",
+    advice:"Simplify the next move and repeat it.",
+    ask:"What needs practice rather than inspiration?"},
+  {name:"Nine",keys:["resilience","independence","culmination"],
+    scene:"Near the end of a long effort: resilience, independence, and the cost of what has been carried.",
+    theme:"You are close to the end, and stronger than you feel.",
+    shadow:"Weariness, guardedness, or carrying too much alone.",
+    advice:"Keep the boundary; ask for one specific kind of help.",
+    ask:"What would let you finish without emptying yourself?"},
+  {name:"Ten",keys:["completion","burden","legacy"],
+    scene:"The full weight of a cycle: completion, legacy, and the responsibility that comes with it.",
+    theme:"A cycle reaches its full weight — harvest and responsibility.",
+    shadow:"The load is too heavy, or the ending is being refused.",
+    advice:"Put down what is not yours to carry.",
+    ask:"What belongs to this chapter and what follows you?"},
+  {name:"Page",keys:["curiosity","message","beginnings"],
+    scene:"A beginner's energy: curiosity, a message, and the willingness to not know yet.",
+    theme:"A learner's mind and a message worth hearing.",
+    shadow:"Scattered curiosity, or news not taken seriously.",
+    advice:"Ask the beginner's question out loud.",
+    ask:"What are you newly curious about?"},
+  {name:"Knight",keys:["action","quest","momentum"],
+    scene:"Committed movement: a quest, a rush forward, and the consequences of speed.",
+    theme:"Bold movement toward a goal.",
+    shadow:"Reckless speed, or momentum that has stalled.",
+    advice:"Point the energy at one destination.",
+    ask:"What would committed movement look like?"},
+  {name:"Queen",keys:["mastery","care","inward power"],
+    scene:"Inward mastery: a deep, receptive command of this domain.",
+    theme:"Deep, receptive mastery of this domain.",
+    shadow:"Overwhelm, self-neglect, or power turned manipulative.",
+    advice:"Lead from the inside out.",
+    ask:"What would it mean to trust your own authority here?"},
+  {name:"King",keys:["mastery","stewardship","outward power"],
+    scene:"Outward mastery: authority, stewardship, and the burden of command.",
+    theme:"Outward authority and mature command of this domain.",
+    shadow:"Rigidity, control, or authority misused.",
+    advice:"Take responsibility for the whole system.",
+    ask:"What are you being asked to lead?"}
+];
+
+const deck = [
+  ...major.map((c,i)=>({
+    ...c,
+    group:"Major Arcana",
+    id:i,
+    img:"images/" + c.slug + ".webp",
+    meta:c.num + " · Major Arcana",
+    keywords:c.keys
+  })),
+  ...suits.flatMap((s,si)=>ranks.map((r,ri)=>({
+    name:r.name + " of " + s.name,
+    num:"",
+    symbol:s.symbol,
+    group:s.name,
+    id:22 + si*14 + ri,
+    img:"images/" + s.slug + "-" + String(ri+1).padStart(2,"0") + ".webp",
+    up:r.theme + " In " + s.name + ", it moves through " + s.domain + ".",
+    rev:r.shadow + " In " + s.name + ", this touches " + s.domain + ".",
+    scene:r.scene + " In " + s.name + ", this pattern moves through " + s.domain + ".",
+    meta:r.name + " · " + s.name,
+    keywords:[r.keys[0], r.keys[1], s.keys[0]],
+    advice:r.advice,
+    ask:r.ask
+  })))
+];
+
+const BACK_IMG = "images/card-back.webp";
+
+/* ============================================================
+   SPREADS
+   ============================================================ */
+const SPREADS = {
+  one: {
+    count: 1,
+    className: "mode-1",
+    positions: ["Your card"],
+    drawLabel: "Draw a card",
+    note: "The deck holds 78 cards. Each draw is randomized.",
+    done: "Sit with the card for a moment. Notice what it stirs."
+  },
+  ppf: {
+    count: 3,
+    className: "mode-3",
+    positions: ["Past", "Present", "Future"],
+    drawLabel: "Draw three cards",
+    note: "Three cards: where you have been, where you stand, and where you are going.",
+    done: "Past, present and future — read them as one story."
+  },
+  sao: {
+    count: 3,
+    className: "mode-3",
+    positions: ["Situation", "Action", "Outcome"],
+    drawLabel: "Draw three cards",
+    note: "The situation as it actually stands, the move available, and where it leads.",
+    done: "The situation, the move, and the direction it is heading."
+  },
+  mbs: {
+    count: 3,
+    className: "mode-3",
+    positions: ["Mind", "Body", "Spirit"],
+    drawLabel: "Draw three cards",
+    note: "Three parts of one person — read them as a single answer.",
+    done: "Mind, body and spirit — hold all three at once."
+  },
+  daily: {
+    count: 1,
+    className: "mode-1",
+    positions: ["Today"],
+    drawLabel: "Reveal today's card",
+    note: "One card, drawn once, held for the whole day.",
+    done: "Today's card is drawn. Let it work quietly through the day."
+  }
+};
+const TAB_IDS = { one: "oneTab", ppf: "threeTab", sao: "saoTab", mbs: "mbsTab", daily: "dailyTab" };
+
+const FRAME_TEXT = {
+  "Your card": "This card is the lens for your question — the energy most worth noticing right now.",
+  Past: "This card describes the ground the question grew from — a pattern that still colours how you meet it.",
+  Present: "This card describes the weather of this moment — what is most alive around the question right now.",
+  Future: "This card describes a direction of travel rather than a fixed event — what the present course is leaning toward.",
+  Situation: "This card describes the situation as it actually is, below the story you have been telling about it.",
+  Action: "This card describes the move available to you — not the only option, but the one the situation is asking for.",
+  Outcome: "This card describes where the current course leads if nothing changes. Read it as a trajectory, not a verdict.",
+  Mind: "This card speaks to your thoughts — the ideas, worries and assumptions you are carrying into the question.",
+  Body: "This card speaks to your body and your daily life — energy, rest, health and the physical facts of the situation.",
+  Spirit: "This card speaks to what gives the question meaning — your values, your quiet sense of rightness, your deeper direction.",
+  Today: "This card is the weather of the next twenty-four hours — a single idea to carry through the day."
+};
+const ORIENT_TEXT = {
+  upright: "Its energy is available to you now.",
+  reversed: "Its energy is turned inward or held back, so read this as something to reclaim rather than something being done to you."
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let spreadKey = "one";
+let mode = 1;
+let drawn = [];
+let pile = shuffleDeck();
+let locked = false;
+let filter = "All";
+let readingToken = 0;
+let focusMode = false;
+
+const $ = id => document.getElementById(id);
+const spread = $("spread");
+const results = $("results");
+const drawBtn = $("drawBtn");
+const shuffleBtn = $("shuffleBtn");
+
+function S(){ return SPREADS[spreadKey]; }
+function positions(){ return S().positions; }
+function reducedMotion(){
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function announce(message){
+  const el = $("srStatus");
+  if(!el) return;
+  el.textContent = "";
+  window.setTimeout(()=>{ el.textContent = message; }, 60);
+}
+
+/* Image fallback: prefer WebP, fall back to the JPEG original, then the glyph. */
+function __imgFallback(e){
+  const img = e.currentTarget || e.target;
+  if(!img || img.dataset.fallbackDone) { if(img) img.style.visibility = "hidden"; return; }
+  img.dataset.fallbackDone = "1";
+  if(/\.webp(\?|$)/.test(img.src)) img.src = img.src.replace(/\.webp(\?|$)/, ".jpg");
+  else img.style.visibility = "hidden";
+}
+
+function shuffleDeck(){
+  const d = [...deck];
+  for(let i=d.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [d[i],d[j]] = [d[j],d[i]];
+  }
+  return d;
+}
+
+/* ============================================================
+   CARD TEMPLATES
+   ============================================================ */
+function backFace(){
+  return `<div class="card-face card-back">
+    <span class="back-glyph">✧</span>
+    <img src="${BACK_IMG}" alt="" aria-hidden="true" onerror="this.remove()">
+  </div>`;
+}
+
+function frontFace(c, decorative){
+  const alt = decorative ? "" : c.name + (c.reversed ? ", reversed" : "") + " — " + c.group + " card";
+  return `<div class="card-face card-front">
+    <div class="face-inner">
+      <span class="glyph-fallback">${c.symbol}</span>
+      <img src="${c.img}" alt="${alt}" loading="eager" decoding="async" onerror="__imgFallback(event)">
+    </div>
+  </div>`;
+}
+
+function slotHTML(c, i, label){
+  const caption = c ? c.name + (c.reversed ? " · reversed" : "") : "";
+  return `<div class="card-slot${c ? " drawn" : ""}" style="--i:${i}" data-slot="${i}"${c ? ` data-id="${c.id}"` : ""}>
+    <span class="slot-label">${label || ""}</span>
+    <div class="tarot-card${c && c.reversed ? " is-reversed" : ""}">
+      <div class="card-rotor">
+        ${backFace()}
+        ${c ? frontFace(c) : ""}
+      </div>
+    </div>
+    <span class="card-caption">${caption}</span>
+  </div>`;
+}
+
+function renderEmpty(){
+  const labels = positions().map((label,i)=>(S().count > 1 || spreadKey === "daily") ? label : "");
+  spread.className = "spread " + S().className;
+  spread.innerHTML = labels.map((label,i)=>slotHTML(null,i,label)).join("");
+  $("shuffleNote").textContent = S().note;
+}
+
+function renderBacks(){
+  const labels = positions();
+  spread.className = "spread " + S().className;
+  spread.innerHTML = drawn.map((c,i)=>slotHTML(c,i,labels[i])).join("");
+}
+
+function renderReadings(){
+  const labels = positions();
+  results.innerHTML = drawn.map((c,i)=>{
+    const label = labels[i];
+    const orientation = c.reversed ? "Reversed" : "Upright";
+    const flow = c.reversed ? ORIENT_TEXT.reversed : ORIENT_TEXT.upright;
+    const frame = FRAME_TEXT[label] || "This card speaks to the position it occupies in the spread.";
+    const advice = c.reversed
+      ? c.advice + " Because the card is reversed, begin with where this is already difficult rather than where it should be."
+      : c.advice;
+    return `<article class="reading" style="--i:${i}">
+      <div class="reading-head">
+        <img class="reading-thumb${c.reversed ? " reversed" : ""}" src="${c.img}" alt="" loading="eager" decoding="async" onerror="__imgFallback(event)">
+        <div class="reading-titles">
+          <div class="position">${label}</div>
+          <h3>${c.name}</h3>
+          <div class="orientation">${orientation} · ${c.group}</div>
+          <div class="keywords">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
+        </div>
+      </div>
+      <div class="reading-section">
+        <h4>The card</h4>
+        <p>${c.scene}</p>
+      </div>
+      <div class="reading-section">
+        <h4>In this position</h4>
+        <p>${frame} ${c.reversed ? c.rev : c.up} ${flow}</p>
+      </div>
+      <div class="reading-section">
+        <h4>A way forward</h4>
+        <p>${advice}</p>
+      </div>
+      <div class="reading-ask">
+        <span>Sit with this</span>
+        <p>${c.ask}</p>
+      </div>
+    </article>`;
+  }).join("") +
+    (S().count >= 3 ? synthesisHTML() : "") +
+    `<div class="read-actions">
+      <button class="primary" id="againBtn">Draw again</button>
+      <button id="printBtn">Print this reading</button>
+    </div>`;
+  $("againBtn").addEventListener("click", draw);
+  const printBtn = $("printBtn");
+  if(printBtn) printBtn.addEventListener("click", ()=>window.print());
+}
+
+function synthesisHTML(){
+  const n = drawn.length;
+  const majors = drawn.filter(c=>c.group === "Major Arcana").length;
+  const reversed = drawn.filter(c=>c.reversed).length;
+  const counts = {};
+  drawn.forEach(c=>{
+    if(c.group !== "Major Arcana") counts[c.group] = (counts[c.group] || 0) + 1;
+  });
+  const dominant = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  const parts = [];
+
+  if(majors === n){
+    parts.push("All three cards are Major Arcana: this is a passage in the larger story of your life, not a passing mood.");
+  }else if(majors > 0){
+    parts.push(majors === 1
+      ? "One of the three cards is from the Major Arcana, so a larger life theme runs beneath the everyday detail."
+      : majors + " of the three cards are from the Major Arcana, so a larger life theme runs beneath the everyday detail.");
+  }else{
+    parts.push("All three cards come from the Minor Arcana: this reading is about the texture of daily life rather than one single turning point.");
+  }
+
+  if(dominant && dominant[1] >= 2){
+    const suit = suits.find(s=>s.name === dominant[0]);
+    parts.push(dominant[1] === n
+      ? "All three cards are " + dominant[0] + ", so " + suit.domain + " is the ground of the whole reading."
+      : dominant[0] + " appears twice, so the question keeps returning to " + suit.domain + ".");
+  }
+
+  if(reversed === 0){
+    parts.push("All the cards are upright: the energy is moving more freely than it may feel.");
+  }else if(reversed === n){
+    parts.push("All three are reversed: this is inner work before it becomes outer change.");
+  }else{
+    parts.push(reversed + " of the three cards " + (reversed === 1 ? "is" : "are") +
+      " reversed: part of this is inner work, and the outward picture may lag behind what you feel.");
+  }
+
+  const ks = drawn.map(c=>c.keywords[0]);
+  return `<div class="synthesis">
+    <div class="eyebrow">The reading as a whole</div>
+    ${parts.map(p=>`<p>${p}</p>`).join("")}
+    <p class="thread-line">The thread runs from <b>${ks[0]}</b>, through <b>${ks[1]}</b>, toward <b>${ks[2]}</b>.
+    Taken together, the reading asks you to hold <b>${ks[0]}</b> and <b>${ks[1]}</b> long enough for <b>${ks[2]}</b> to become possible.</p>
+  </div>`;
+}
+
+/* ============================================================
+   ANIMATION HELPERS
+   ============================================================ */
+function preload(srcs){
+  srcs.forEach(src=>{
+    const im = new Image();
+    im.src = src;
+  });
+}
+
+function setBusy(busy){
+  locked = busy;
+  document.body.classList.toggle("busy", busy);
+  refreshControls();
+}
+
+function refreshControls(){
+  const ready = dailyDone();
+  const isDaily = spreadKey === "daily";
+  drawBtn.disabled = locked || (isDaily && ready);
+  shuffleBtn.disabled = locked || isDaily;
+  shuffleBtn.classList.toggle("hidden", isDaily);
+  drawBtn.textContent = isDaily
+    ? (ready ? "Drawn for today" : S().drawLabel)
+    : S().drawLabel;
+}
+
+/* ============================================================
+   CARD OF THE DAY
+   ============================================================ */
+const DAILY_KEY = "nocturneDaily";
+
+function dateKey(d){
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function todayKey(){ return dateKey(new Date()); }
+function yesterdayKey(){
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return dateKey(d);
+}
+function getDaily(){
+  try{ return JSON.parse(localStorage.getItem(DAILY_KEY) || "null"); }
+  catch(e){ return null; }
+}
+function setDaily(entry){
+  try{ localStorage.setItem(DAILY_KEY, JSON.stringify(entry)); }catch(e){}
+}
+function dailyDone(){
+  const entry = getDaily();
+  return !!entry && entry.date === todayKey();
+}
+
+function dailyBannerHTML(entry){
+  const long = new Date().toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"});
+  const streak = entry && entry.streak
+    ? (entry.streak > 1 ? "Day " + entry.streak + " in a row" : "The first day of a new thread")
+    : "Draw once, and let it stand for the rest of the day";
+  return `<b>Card of the day</b> · ${long}<span class="streak">${streak}</span>`;
+}
+
+function updateDailyBanner(entry){
+  const el = $("dailyBanner");
+  if(spreadKey !== "daily"){
+    el.classList.add("hidden");
+    el.innerHTML = "";
+    return;
+  }
+  el.classList.remove("hidden");
+  const today = todayKey();
+  const shown = (entry && entry.date === today) ? entry : null;
+  el.innerHTML = dailyBannerHTML(shown);
+}
+
+/* ============================================================
+   DRAW
+   ============================================================ */
+function reveal(cards, opts){
+  opts = opts || {};
+  const token = ++readingToken;
+  drawn = cards;
+
+  setBusy(true);
+  results.innerHTML = "";
+  renderBacks();
+  preload([...cards.map(c=>c.img), BACK_IMG]);
+
+  const dealTime = 420 + cards.length*130;
+  const flipGap = 320;
+
+  cards.forEach((c,i)=>{
+    window.setTimeout(()=>{
+      if(token !== readingToken) return;
+      const slot = spread.querySelector(`[data-slot="${i}"]`);
+      if(!slot) return;
+      slot.classList.add("flipped");
+      slot.querySelector(".tarot-card").classList.add("flipped");
+      slot.querySelector(".slot-label").classList.add("show");
+      slot.tabIndex = 0;
+      slot.setAttribute("role", "button");
+      slot.setAttribute("aria-label", c.name + (c.reversed ? ", reversed" : ", upright") + " — view meaning");
+    }, dealTime + i*flipGap);
+  });
+
+  const finish = dealTime + (cards.length-1)*flipGap + 420;
+
+  window.setTimeout(()=>{
+    if(token !== readingToken) return;
+    renderReadings();
+    if(opts.save !== false){ try{ saveReading(); }catch(e){} }
+    announce(cards.map(c=>c.name + (c.reversed ? " reversed" : "")).join(", ") +
+      ". Your reading is ready below.");
+  }, finish);
+
+  window.setTimeout(()=>{
+    if(token !== readingToken) return;
+    setBusy(false);
+    $("shuffleNote").textContent = S().done;
+  }, finish + 480);
+
+  if(!opts.noScroll && window.scrollY > 140){
+    spread.scrollIntoView({ block:"center", behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+}
+
+function draw(){
+  if(locked) return;
+  if(spreadKey === "daily"){ drawDaily(); return; }
+  if(pile.length < S().count) pile = shuffleDeck();
+
+  const cards = pile.splice(0, S().count).map(c=>({...c, reversed: Math.random() < 0.28}));
+  reveal(cards);
+}
+
+function drawDaily(){
+  if(locked) return;
+  const today = todayKey();
+  const saved = getDaily();
+
+  if(saved && saved.date === today){
+    restoreDaily(saved);
+    return;
+  }
+
+  const base = deck[Math.floor(Math.random() * deck.length)];
+  const streak = saved && saved.date === yesterdayKey() ? (saved.streak || 1) + 1 : 1;
+  const entry = { date: today, id: base.id, reversed: Math.random() < 0.28, streak };
+
+  setDaily(entry);
+  updateDailyBanner(entry);
+  reveal([{...base, reversed: entry.reversed}], { save:false });
+}
+
+function restoreDaily(entry){
+  const base = deck.find(c=>c.id === entry.id) || deck[0];
+  updateDailyBanner(entry);
+  reveal([{...base, reversed: !!entry.reversed}], { save:false });
+}
+
+/* ============================================================
+   SHUFFLE
+   ============================================================ */
+function doShuffle(){
+  if(locked || spreadKey === "daily") return;
+  const token = ++readingToken;
+  setBusy(true);
+  results.innerHTML = "";
+  pile = shuffleDeck();
+  drawn = [];
+  spread.className = "spread " + S().className;
+
+  const cards = Array.from({length:7},(_,i)=>{
+    const d = i - 3;
+    return `<div class="stack-card" style="--i:${i};--d:${d}">
+      <img src="${BACK_IMG}" alt="" aria-hidden="true" onerror="this.remove()">
+    </div>`;
+  }).join("");
+
+  spread.innerHTML = `<div class="deck-stack">${cards}<span class="shuffle-label">Shuffling the deck</span></div>`;
+  announce("Shuffling the deck.");
+
+  window.setTimeout(()=>{
+    if(token !== readingToken) return;
+    renderEmpty();
+    setBusy(false);
+    $("shuffleNote").textContent = "The 78 cards have been shuffled. Take your breath, then draw.";
+    announce("The deck is shuffled. Ready to draw.");
+  }, 1250);
+}
+
+/* ============================================================
+   MODE / VIEWS
+   ============================================================ */
+function setTabs(activeKey, meaningsActive){
+  Object.keys(TAB_IDS).forEach(k=>{
+    const btn = $(TAB_IDS[k]);
+    const on = k === activeKey;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+  const m = !!meaningsActive;
+  $("meanTab").classList.toggle("active", m);
+  $("meanTab").setAttribute("aria-pressed", String(m));
+}
+
+function setSpread(key){
+  if(locked) return;
+  if(!SPREADS[key]) key = "one";
+
+  readingToken++;
+  spreadKey = key;
+  mode = SPREADS[key].count;
+  drawn = [];
+  results.innerHTML = "";
+  pile = shuffleDeck();
+
+  hideAll();
+  $("readingView").classList.remove("hidden");
+  setTabs(key, false);
+  renderEmpty();
+  updateDailyBanner();
+  refreshControls();
+
+  if(key === "daily"){
+    const saved = getDaily();
+    if(saved && saved.date === todayKey()) restoreDaily(saved);
+    else announce("Card of the day. Press reveal to draw it.");
+  }else{
+    announce(SPREADS[key].note);
+  }
+}
+
+function setMode(n){
+  setSpread(n === 3 ? "ppf" : "one");
+}
+
+function hideAll(){
+  $("readingView").classList.add("hidden");
+  $("meaningsView").classList.add("hidden");
+  $("historyView").classList.add("hidden");
+}
+
+function showReadingView(){
+  hideAll();
+  $("readingView").classList.remove("hidden");
+  setTabs(spreadKey, false);
+  refreshControls();
+  updateDailyBanner();
+
+  if(spreadKey === "daily"){
+    const saved = getDaily();
+    const alreadyShown = spread.querySelector(".tarot-card.flipped");
+    if(saved && saved.date === todayKey() && !alreadyShown) restoreDaily(saved);
+  }
+}
+
+function showMeanings(){
+  hideAll();
+  $("meaningsView").classList.remove("hidden");
+  setTabs(null, true);
+  document.body.classList.remove("focus-mode");
+  focusMode = false;
+  $("focusToggle").classList.remove("active");
+  $("focusToggle").setAttribute("aria-pressed", "false");
+}
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+function getHistory(){
+  try{ return JSON.parse(localStorage.getItem("nocturneHistory") || "[]"); }
+  catch(e){ return []; }
+}
+
+function setHistory(list){
+  try{ localStorage.setItem("nocturneHistory", JSON.stringify(list.slice(0,40))); }
+  catch(e){ /* storage unavailable */ }
+}
+
+function saveReading(){
+  if(!drawn.length) return;
+  const h = getHistory();
+  h.unshift({
+    date: new Date().toLocaleString(),
+    spread: spreadKey,
+    cards: drawn.map(c=>({name:c.name, reversed:c.reversed, img:c.img, id:c.id}))
+  });
+  setHistory(h);
+}
+
+function historyCardImage(c){
+  if(c.img) return c.img;
+  const card = deck.find(d=>d.name === c.name);
+  return card ? card.img : "";
+}
+
+function showHistory(){
+  if(locked) return;
+  hideAll();
+  $("historyView").classList.remove("hidden");
+  setTabs(null, false);
+  document.body.classList.remove("focus-mode");
+  focusMode = false;
+  $("focusToggle").classList.remove("active");
+  $("focusToggle").setAttribute("aria-pressed", "false");
+  $("historyNote").textContent = "Readings are saved in this browser on this device. Select one to open it again.";
+
+  const h = getHistory();
+  $("historyList").innerHTML = h.length
+    ? h.map((x,i)=>`
+      <div class="history-item" style="--i:${i}">
+        <button class="history-open" type="button" data-idx="${i}"
+                aria-label="Open the reading from ${x.date}: ${x.cards.map(c=>c.name).join(", ")}">
+          <span class="history-cards">
+            ${x.cards.map(c=>{
+              const src = historyCardImage(c);
+              return src
+                ? `<img class="history-thumb${c.reversed ? " reversed" : ""}" src="${src}" alt="" loading="lazy" onerror="__imgFallback(event)">`
+                : "";
+            }).join("")}
+            <span class="names">${x.cards.map(c=>c.name + (c.reversed ? " (R)" : "")).join(" · ")}</span>
+          </span>
+          <small>${x.date}</small>
+        </button>
+        <div class="history-meta">
+          <button class="history-del" type="button" data-del="${i}" aria-label="Delete reading from ${x.date}">✕</button>
+        </div>
+      </div>`).join("")
+    : `<p class="empty-history">No readings saved yet. Your next reading will appear here.</p>`;
+}
+
+function restoreReading(index){
+  const entry = getHistory()[index];
+  if(!entry || !entry.cards || !entry.cards.length) return;
+
+  const cards = entry.cards.map(c=>{
+    const base = deck.find(d=>d.name === c.name) || (typeof c.id === "number" ? deck[c.id] : null);
+    return base ? {...base, reversed: !!c.reversed} : null;
+  }).filter(Boolean);
+  if(cards.length !== entry.cards.length) return;
+
+  const key = (entry.spread && SPREADS[entry.spread]) ? entry.spread : (cards.length === 1 ? "one" : "ppf");
+
+  readingToken++;
+  spreadKey = key;
+  mode = SPREADS[key].count;
+  drawn = cards;
+
+  hideAll();
+  $("readingView").classList.remove("hidden");
+  setTabs(key, false);
+  $("dailyBanner").classList.add("hidden");
+  results.innerHTML = "";
+
+  spread.className = "spread " + S().className + " instant";
+  spread.innerHTML = drawn.map((c,i)=>slotHTML(c,i,positions()[i])).join("");
+  spread.querySelectorAll(".card-slot").forEach((slot,i)=>{
+    const c = drawn[i];
+    slot.classList.add("flipped");
+    slot.querySelector(".tarot-card").classList.add("flipped");
+    slot.querySelector(".slot-label").classList.add("show");
+    slot.tabIndex = 0;
+    slot.setAttribute("role", "button");
+    slot.setAttribute("aria-label", c.name + (c.reversed ? ", reversed" : ", upright") + " — view meaning");
+  });
+
+  renderReadings();
+  refreshControls();
+  $("shuffleNote").textContent = "A reading from your history. Draw again for a new one.";
+
+  requestAnimationFrame(()=>requestAnimationFrame(()=>spread.classList.remove("instant")));
+  window.scrollTo({ top:0, behavior: reducedMotion() ? "auto" : "smooth" });
+  announce("Reading restored from history.");
+}
+
+function deleteReading(index){
+  const h = getHistory();
+  if(index < 0 || index >= h.length) return;
+  h.splice(index, 1);
+  setHistory(h);
+  showHistory();
+  $("historyNote").textContent = "Reading removed.";
+  announce("Reading removed from history.");
+}
+
+function historyKey(x){
+  return (x.date || "") + "|" + (x.cards || []).map(c=>c.name + (c.reversed ? "R" : "")).join(",");
+}
+
+function exportHistory(){
+  const h = getHistory();
+  if(!h.length){
+    $("historyNote").textContent = "There is nothing to export yet.";
+    return;
+  }
+  const blob = new Blob([JSON.stringify(h, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "nocturne-readings-" + todayKey() + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  $("historyNote").textContent = "Exported " + h.length + " reading" + (h.length === 1 ? "" : "s") + ".";
+  announce("History exported.");
+}
+
+function importHistory(file){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    let incoming = null;
+    try{ incoming = JSON.parse(String(reader.result)); }catch(e){ incoming = null; }
+
+    if(!Array.isArray(incoming)){
+      $("historyNote").textContent = "That file is not a NOCTURNE readings export.";
+      return;
+    }
+
+    const clean = incoming.filter(x =>
+      x && Array.isArray(x.cards) && x.cards.length &&
+      x.cards.every(c => c && typeof c.name === "string")
+    );
+    if(!clean.length){
+      $("historyNote").textContent = "No readable readings were found in that file.";
+      return;
+    }
+
+    const existing = getHistory();
+    const seen = new Set(existing.map(historyKey));
+    const fresh = [];
+    clean.forEach(x=>{
+      const k = historyKey(x);
+      if(seen.has(k)) return;
+      seen.add(k);
+      fresh.push({
+        date: typeof x.date === "string" ? x.date : new Date().toLocaleString(),
+        spread: (x.spread && SPREADS[x.spread]) ? x.spread : undefined,
+        cards: x.cards.map(c=>({
+          name: c.name,
+          reversed: !!c.reversed,
+          img: typeof c.img === "string" ? c.img : undefined,
+          id: typeof c.id === "number" ? c.id : undefined
+        }))
+      });
+    });
+
+    const merged = [...fresh, ...existing].slice(0,40);
+    setHistory(merged);
+    showHistory();
+    $("historyNote").textContent = fresh.length
+      ? "Imported " + fresh.length + " reading" + (fresh.length === 1 ? "" : "s") + "."
+      : "Those readings are already in your history.";
+    announce(fresh.length ? "History imported." : "No new readings to import.");
+  };
+  reader.readAsText(file);
+}
+
+/* ============================================================
+   MEANINGS
+   ============================================================ */
+function renderMeanings(){
+  const list = filter === "All" ? deck : deck.filter(c=>c.group === filter);
+  $("meaningList").innerHTML = list.map((c,i)=>`
+    <button class="meaning" style="--i:${i}" data-id="${c.id}" type="button">
+      <span class="meaning-thumb">
+        <img src="${c.img}" alt="" loading="lazy" decoding="async" onerror="__imgFallback(event)">
+      </span>
+      <span class="meaning-info">
+        <b>${c.name}</b>
+        <span>${c.group}</span>
+        <p>${c.up}</p>
+      </span>
+    </button>`).join("");
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+const modal = $("modal");
+let lastFocused = null;
+
+function setPageInert(on){
+  ["main", "header", "footer"].forEach(sel=>{
+    const el = document.querySelector(sel);
+    if(el) el.inert = !!on;
+  });
+}
+
+function openModal(card){
+  if(!card) return;
+  lastFocused = document.activeElement;
+  $("modalImg").src = card.img;
+  $("modalImg").alt = card.name;
+  $("modalName").textContent = card.name;
+  $("modalGroup").textContent = card.meta;
+  $("modalScene").textContent = card.scene;
+  $("modalUp").textContent = card.up;
+  $("modalRev").textContent = card.rev;
+  $("modalAdvice").textContent = card.advice;
+  $("modalAsk").textContent = card.ask;
+  $("modalKeywords").innerHTML = card.keywords.map(k=>`<span>${k}</span>`).join("");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  setPageInert(true);
+  setTimeout(()=>{ const b = modal.querySelector(".modal-close"); if(b) b.focus(); }, 60);
+}
+
+function closeModal(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  setPageInert(false);
+  if(lastFocused && lastFocused.focus) lastFocused.focus();
+}
+
+/* ============================================================
+   TILT + CARD CLICKS
+   ============================================================ */
+spread.addEventListener("pointermove", e=>{
+  if(e.pointerType === "touch") return;
+  const card = e.target.closest(".tarot-card");
+  if(!card) return;
+  const r = card.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width - .5;
+  const py = (e.clientY - r.top) / r.height - .5;
+  card.style.setProperty("--ry", (px * 12).toFixed(2) + "deg");
+  card.style.setProperty("--rx", (-py * 12).toFixed(2) + "deg");
+});
+
+spread.addEventListener("pointerleave", ()=>{
+  spread.querySelectorAll(".tarot-card").forEach(card=>{
+    card.style.setProperty("--ry", "0deg");
+    card.style.setProperty("--rx", "0deg");
+  });
+});
+
+spread.addEventListener("click", e=>{
+  const slot = e.target.closest(".card-slot");
+  if(!slot || !slot.classList.contains("drawn")) return;
+  if(!slot.querySelector(".tarot-card").classList.contains("flipped")) return;
+  const card = drawn[Number(slot.dataset.slot)];
+  if(card) openModal(card);
+});
+
+spread.addEventListener("keydown", e=>{
+  if(e.key !== "Enter" && e.key !== " ") return;
+  const slot = e.target.closest(".card-slot");
+  if(!slot || !slot.classList.contains("drawn")) return;
+  if(!slot.querySelector(".tarot-card").classList.contains("flipped")) return;
+  e.preventDefault();
+  const card = drawn[Number(slot.dataset.slot)];
+  if(card) openModal(card);
+});
+
+/* ============================================================
+   FOCUS MODE
+   ============================================================ */
+function setFocusMode(on){
+  focusMode = !!on;
+  document.body.classList.toggle("focus-mode", focusMode);
+  $("focusToggle").classList.toggle("active", focusMode);
+  $("focusToggle").setAttribute("aria-pressed", String(focusMode));
+  announce(focusMode ? "Focus mode on. Press exit focus to return." : "Focus mode off.");
+}
+
+/* ============================================================
+   BINDINGS
+   ============================================================ */
+$("oneTab").addEventListener("click", ()=>setSpread("one"));
+$("threeTab").addEventListener("click", ()=>setSpread("ppf"));
+$("saoTab").addEventListener("click", ()=>setSpread("sao"));
+$("mbsTab").addEventListener("click", ()=>setSpread("mbs"));
+$("dailyTab").addEventListener("click", ()=>setSpread("daily"));
+$("meanTab").addEventListener("click", showMeanings);
+drawBtn.addEventListener("click", draw);
+shuffleBtn.addEventListener("click", doShuffle);
+$("navHistory").addEventListener("click", showHistory);
+$("navRead").addEventListener("click", showReadingView);
+$("brand").addEventListener("click", showReadingView);
+$("brand").addEventListener("keydown", e=>{
+  if(e.key === "Enter" || e.key === " "){ e.preventDefault(); showReadingView(); }
+});
+$("focusToggle").addEventListener("click", ()=>setFocusMode(!focusMode));
+$("focusExit").addEventListener("click", ()=>setFocusMode(false));
+
+$("clearHistory").addEventListener("click", ()=>{
+  try{ localStorage.removeItem("nocturneHistory"); }catch(e){}
+  showHistory();
+  $("historyNote").textContent = "History cleared.";
+  announce("History cleared.");
+});
+
+$("exportHistory").addEventListener("click", exportHistory);
+$("importHistory").addEventListener("click", ()=>$("importFile").click());
+$("importFile").addEventListener("change", e=>{
+  const file = e.target.files && e.target.files[0];
+  importHistory(file);
+  e.target.value = "";
+});
+
+$("historyList").addEventListener("click", e=>{
+  const del = e.target.closest("[data-del]");
+  if(del){
+    deleteReading(Number(del.dataset.del));
+    return;
+  }
+  const open = e.target.closest(".history-open");
+  if(open) restoreReading(Number(open.dataset.idx));
+});
+
+$("filterChips").addEventListener("click", e=>{
+  const btn = e.target.closest("button[data-filter]");
+  if(!btn) return;
+  filter = btn.dataset.filter;
+  $("filterChips").querySelectorAll("button").forEach(b=>b.classList.toggle("active", b === btn));
+  renderMeanings();
+});
+
+$("meaningList").addEventListener("click", e=>{
+  const btn = e.target.closest(".meaning");
+  if(!btn) return;
+  openModal(deck[Number(btn.dataset.id)]);
+});
+
+modal.addEventListener("click", e=>{
+  if(e.target.closest("[data-close]")) closeModal();
+});
+
+function trapModalFocus(e){
+  const focusables = [...modal.querySelectorAll(
+    "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
+  )].filter(el=>!el.disabled && el.offsetParent !== null);
+  if(!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const inside = modal.contains(document.activeElement);
+  if(e.shiftKey && (!inside || document.activeElement === first)){
+    e.preventDefault();
+    last.focus();
+  }else if(!e.shiftKey && (!inside || document.activeElement === last)){
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+document.addEventListener("keydown", e=>{
+  if(modal.classList.contains("open")){
+    if(e.key === "Escape"){ closeModal(); return; }
+    if(e.key === "Tab"){ trapModalFocus(e); return; }
+    return;
+  }
+  if(e.key === "Escape" && focusMode){ setFocusMode(false); return; }
+  if(!$("readingView").classList.contains("hidden") && !locked){
+    if(e.key === " " && e.target === document.body){ e.preventDefault(); draw(); }
+    if(e.key.toLowerCase() === "s" && e.target === document.body) doShuffle();
+  }
+});
+
+/* ============================================================
+   STARFIELD
+   ============================================================ */
+(function starfield(){
+  const canvas = $("stars");
+  const ctx = canvas.getContext("2d");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let stars = [], shooting = [], t = 0, raf = 0, visible = true;
+
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(260, Math.max(70, Math.round(W * H / 11000)));
+    stars = Array.from({length:count}, ()=>({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.25 + .22,
+      base: Math.random() * .45 + .2,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * .012 + .003,
+      drift: Math.random() * .035 + .008,
+      warm: Math.random() < .18
+    }));
+    draw();
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    for(const s of stars){
+      const tw = reduced ? 1 : .55 + .45 * Math.sin(t * s.speed + s.phase);
+      ctx.beginPath();
+      ctx.fillStyle = s.warm
+        ? `rgba(232,207,160,${(s.base * tw).toFixed(3)})`
+        : `rgba(203,210,235,${(s.base * tw).toFixed(3)})`;
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      if(s.r > 1.1){
+        ctx.strokeStyle = `rgba(220,225,245,${(s.base * tw * .28).toFixed(3)})`;
+        ctx.lineWidth = .5;
+        ctx.beginPath();
+        ctx.moveTo(s.x - s.r * 3.4, s.y);
+        ctx.lineTo(s.x + s.r * 3.4, s.y);
+        ctx.moveTo(s.x, s.y - s.r * 3.4);
+        ctx.lineTo(s.x, s.y + s.r * 3.4);
+        ctx.stroke();
+      }
+    }
+    for(let i = shooting.length - 1; i >= 0; i--){
+      const m = shooting[i];
+      m.x += m.vx; m.y += m.vy; m.life -= 1;
+      if(m.life <= 0){ shooting.splice(i, 1); continue; }
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
+      grad.addColorStop(0, "rgba(238,229,213,.85)");
+      grad.addColorStop(1, "rgba(238,229,213,0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function tick(){
+    t += 1;
+    if(!reduced){
+      for(const s of stars){
+        s.y += s.drift;
+        if(s.y > H + 2){ s.y = -2; s.x = Math.random() * W; }
+        s.x += Math.sin((t * .002) + s.phase) * .02;
+      }
+      if(visible && shooting.length < 2 && Math.random() < .0025){
+        const startX = Math.random() * W * .7 + W * .2;
+        const startY = Math.random() * H * .35;
+        shooting.push({x:startX, y:startY, vx:-(2.2 + Math.random() * 2.6), vy:1.4 + Math.random() * 1.4, life:46 + Math.random() * 30});
+      }
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener("visibilitychange", ()=>{
+    visible = !document.hidden;
+    if(visible && !reduced && !raf){ raf = requestAnimationFrame(tick); }
+    if(!visible && raf){ cancelAnimationFrame(raf); raf = 0; }
+  });
+
+  window.addEventListener("resize", resize);
+  resize();
+  if(!reduced) raf = requestAnimationFrame(tick);
+})();
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderMeanings();
+renderEmpty();
+refreshControls();
+
+/* ============================================================
+   INSTALLABLE APP
+   ============================================================ */
+let deferredInstall = null;
+
+window.addEventListener("beforeinstallprompt", e=>{
+  e.preventDefault();
+  deferredInstall = e;
+  $("installBtn").classList.remove("hidden");
+});
+
+$("installBtn").addEventListener("click", async ()=>{
+  if(!deferredInstall) return;
+  deferredInstall.prompt();
+  try{ await deferredInstall.userChoice; }catch(e){ /* dismissed */ }
+  deferredInstall = null;
+  $("installBtn").classList.add("hidden");
+});
+
+window.addEventListener("appinstalled", ()=>{
+  deferredInstall = null;
+  $("installBtn").classList.add("hidden");
+  announce("NOCTURNE installed. It will open offline from now on.");
+});
+
+/* The service worker needs http(s). Opening the file directly still works,
+   it simply skips install/offline caching. */
+if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{ /* offline caching unavailable */ });
+  });
+}
+</script>
+</body>
+</html>
