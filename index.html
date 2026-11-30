@@ -775,13 +775,17 @@ const major = [
 
 const suits = [
   {name:"Wands",slug:"wands",symbol:"♨",keys:["will","creation","spark"],
-    domain:"inspiration, ambition and creative energy"},
+    domain:"inspiration, ambition and creative energy",
+    practice:"Put one honest hour into the thing you want to make."},
   {name:"Cups",slug:"cups",symbol:"♧",keys:["feeling","connection","intuition"],
-    domain:"emotion, relationships and intuition"},
+    domain:"emotion, relationships and intuition",
+    practice:"Say the feeling plainly to the person who needs to hear it."},
   {name:"Swords",slug:"swords",symbol:"⚔",keys:["thought","truth","decision"],
-    domain:"thought, communication and difficult truths"},
+    domain:"thought, communication and difficult truths",
+    practice:"Write the true sentence you have been circling."},
   {name:"Pentacles",slug:"pentacles",symbol:"◇",keys:["work","body","resources"],
-    domain:"work, resources and the material world"}
+    domain:"work, resources and the material world",
+    practice:"Give the practical thing one concrete hour this week."}
 ];
 
 const ranks = [
@@ -892,7 +896,7 @@ const deck = [
     scene:r.scene + " In " + s.name + ", this pattern moves through " + s.domain + ".",
     meta:r.name + " · " + s.name,
     keywords:[r.keys[0], r.keys[1], s.keys[0]],
-    advice:r.advice,
+    advice:r.advice + " " + s.practice,
     ask:r.ask
   })))
 ];
