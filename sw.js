@@ -1,5 +1,5 @@
 /* NOCTURNE service worker — makes the site installable and fully offline. */
-const VERSION = "nocturne-v1";
+const VERSION = "nocturne-v2";
 const SHELL = [
   "./favicon.png",
   "./fonts/cinzel-400-500.woff2",

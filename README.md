@@ -5,6 +5,9 @@ from static files — no build step, no server, no tracking.
 
 ## What it does
 
+- **A cinematic way in** — a full-screen splash with a particle starfield, a
+  drifting 3D card fan, pointer parallax and a staged reveal. Enter with the
+  button; *Skip intro* fast-forwards the animation without skipping the gate.
 - **Five ways to read** — one card, Past · Present · Future, Situation · Action ·
   Outcome, Mind · Body · Spirit, and a once-a-day card.
 - **All 78 cards** with real Rider–Waite–Smith artwork, upright and reversed.
